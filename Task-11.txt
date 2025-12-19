@@ -1,0 +1,72 @@
+#!/bin/bash
+
+
+==============================
+PROGRAM 1 : YES / NO CHECK
+==============================
+
+read ch
+
+if [[ "$ch" == "Y" || "$ch" == "y" ]]; then
+  echo "YES"
+else
+  echo "NO"
+fi
+
+
+==============================
+PROGRAM 2 : EXPRESSION EVALUATION
+==============================
+
+read expr
+printf "%.3f\n" "$(echo "$expr" | bc -l)"
+
+
+==============================
+PROGRAM 3 : ARMSTRONG NUMBER
+==============================
+
+read num
+temp=$num
+sum=0
+digits=${#num}
+
+while [ $temp -gt 0 ]
+do
+  rem=$((temp % 10))
+  sum=$((sum + rem ** digits))
+  temp=$((temp / 10))
+done
+
+if [ $sum -eq $num ]; then
+  echo "Armstrong Number"
+else
+  echo "Not an Armstrong Number"
+fi
+
+
+==============================
+PROGRAM 4 : FIBONACCI NUMBER
+==============================
+
+read n
+a=0
+b=1
+found=0
+
+while [ $a -le $n ]
+do
+  if [ $a -eq $n ]; then
+    found=1
+    break
+  fi
+  c=$((a + b))
+  a=$b
+  b=$c
+done
+
+if [ $found -eq 1 ]; then
+  echo "Fibonacci Number"
+else
+  echo "Not a Fibonacci Number"
+fi
